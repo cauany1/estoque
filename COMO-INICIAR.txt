@@ -1,0 +1,18 @@
+STOCKPRO — VERSÃO FINAL (27/11/2026)
+1. Extraia o ZIP e abra a pasta stockpro-tcc no VS Code.
+2. Encerre os servidores da versão anterior com Ctrl+C.
+3. No terminal, dentro da pasta stockpro-tcc, execute:
+
+   bash INICIAR-STOCKPRO.sh
+
+O script tenta localizar e reaproveitar as configurações Firebase da versão anterior
+e instala as dependências quando necessário. Se não encontrar as configurações,
+solicita apenas o caminho da pasta antiga, no seu próprio computador.
+4. Abra http://127.0.0.1:8080.
+5. Entre com sua conta Firebase existente. Não é necessário criar outro banco,
+   cadastrar os produtos novamente, ou alterar código manualmente.
+
+Não envie a chave privada, .env ou .env.local a terceiros.
+Use Node.js 24 LTS (versão 24.12 ou posterior recomendada).
+A compilação e testes locais foram executados sem conexão ao banco real.
+Leia README.md para as verificações finais.

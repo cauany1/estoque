@@ -1,0 +1,267 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * StockPro — design system (direção "Operational glass").
+ * Superfície clara azulada, vidro translúcido, azul corporativo como marca,
+ * verde/âmbar/vermelho para estados de estoque.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.971 0.006 258);
+  --foreground: oklch(0.21 0.04 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.04 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.04 265);
+  --primary: oklch(0.546 0.215 262.9);
+  --primary-foreground: oklch(0.99 0.003 248);
+  --secondary: oklch(0.968 0.007 248);
+  --secondary-foreground: oklch(0.28 0.04 265);
+  --muted: oklch(0.968 0.007 248);
+  --muted-foreground: oklch(0.554 0.032 257);
+  --accent: oklch(0.932 0.031 255);
+  --accent-foreground: oklch(0.38 0.12 263);
+  --destructive: oklch(0.577 0.235 27.3);
+  --destructive-foreground: oklch(0.99 0.003 248);
+  --border: oklch(0.912 0.012 255);
+  --input: oklch(0.912 0.012 255);
+  --ring: oklch(0.546 0.215 262.9);
+  --brand: oklch(0.546 0.215 262.9);
+  --brand-soft: oklch(0.925 0.049 255);
+  --ok: oklch(0.577 0.164 148.6);
+  --warn: oklch(0.646 0.152 66.5);
+  --crit: oklch(0.577 0.235 27.3);
+  --chart-1: oklch(0.546 0.215 262.9);
+  --chart-2: oklch(0.72 0.03 258);
+  --chart-3: oklch(0.577 0.164 148.6);
+  --chart-4: oklch(0.646 0.152 66.5);
+  --chart-5: oklch(0.577 0.235 27.3);
+  --sidebar: oklch(0.99 0.003 248);
+  --sidebar-foreground: oklch(0.21 0.04 265);
+  --sidebar-primary: oklch(0.546 0.215 262.9);
+  --sidebar-primary-foreground: oklch(0.99 0.003 248);
+  --sidebar-accent: oklch(0.955 0.012 255);
+  --sidebar-accent-foreground: oklch(0.28 0.04 265);
+  --sidebar-border: oklch(0.925 0.012 255);
+  --sidebar-ring: oklch(0.546 0.215 262.9);
+}
+
+@utility glass-panel {
+  background-color: color-mix(in oklab, white 60%, transparent);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 0 0 1px color-mix(in oklab, black 5%, transparent);
+}
+
+@utility glass-bar {
+  background-color: color-mix(in oklab, white 55%, transparent);
+  backdrop-filter: blur(24px);
+}
+
+@keyframes sp-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@utility sp-bar {
+  transform-origin: bottom;
+  animation: sp-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Relatórios imprimíveis: no diálogo do navegador escolha "Salvar como PDF". */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  nav, aside, header button, [vw], [vw-access-button] { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .glass-panel { box-shadow: none !important; background: #fff !important; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border-bottom: 1px solid #ddd; }
+}
+
+@media print {
+  header, aside, nav, button, input, select, textarea, [role="tablist"], [data-radix-scroll-area-viewport], .print-hide, [vw], [vw-access-button] { print-color-adjust: exact; }
+  header, aside, nav, button, [vw], [vw-access-button], .print-hide { display: none !important; }
+  main, section, .glass-panel { overflow: visible !important; max-height: none !important; }
+  main { width: 100% !important; padding: 0 !important; }
+  .glass-panel { border: 0 !important; padding: 8px 0 !important; }
+  * { color: #111 !important; text-shadow: none !important; }
+  th { background: #f1f5f9 !important; }
+  tr { break-inside: avoid; }
+}
+
+/* Acessibilidade: foco perceptível, redução de animações e leitura ampliada. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:where(a, button, input, select, textarea, [role="button"]):focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 3px;
+}
+
+/* Revisão de legibilidade e aparência — StockPro */
+:root { --muted-foreground: oklch(0.41 0.035 257); }
+.dark { color-scheme: dark; --background: oklch(0.17 0.02 260); --foreground: oklch(0.96 0.008 250); --card: oklch(0.23 0.025 260); --card-foreground: oklch(0.96 0.008 250); --popover: oklch(0.23 0.025 260); --popover-foreground: oklch(0.96 0.008 250); --secondary: oklch(0.29 0.025 260); --secondary-foreground: oklch(0.96 0.008 250); --muted: oklch(0.29 0.025 260); --muted-foreground: oklch(0.78 0.015 255); --border: oklch(0.43 0.02 260); --input: oklch(0.43 0.02 260); --accent: oklch(0.34 0.045 260); --accent-foreground: oklch(0.96 0.008 250); --sidebar: oklch(0.22 0.025 260); --sidebar-foreground: oklch(0.96 0.008 250); }
+.dark .glass-panel,.dark .glass-bar { background-color: color-mix(in oklab, var(--card) 92%, transparent); }
+.dark .bg-white\/70,.dark .bg-white\/80,.dark .bg-white\/95 { background-color: var(--card); }
+.dark input,.dark textarea,.dark select { color: var(--foreground); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+/* Revisão de contraste: superfícies e elementos interativos no tema escuro. */
+.dark .glass-panel :is(input,textarea,select)[class*="bg-white"],
+.dark .glass-panel [class*="bg-white/70"],
+.dark .glass-panel [class*="bg-white/80"] { background-color: rgb(30 41 59 / .90); color: var(--foreground); }
+.dark .glass-panel tbody tr:hover { background-color: rgb(51 65 85 / .65) !important; color: var(--foreground); }
+.dark .glass-panel tbody tr:hover :is(td,span,button) { --tw-text-opacity: 1; }
+.dark .glass-panel button:hover { color: var(--foreground); }
+:where(button,a,input,select,textarea,[role="switch"]):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* Tema escuro: estados de interação com contraste consistente. */
+.dark :is(.glass-panel,.glass-bar) :is(tr,[role="row"]):hover { background-color: rgb(51 65 85 / .72) !important; color: rgb(248 250 252); }
+.dark :is(.glass-panel,.glass-bar) :is(tr,[role="row"]):hover :is(td,span,a,button) { color: inherit; }
+.dark [class*="hover:bg-white"]:hover { background-color: rgb(51 65 85 / .75) !important; color: rgb(248 250 252) !important; }
+.dark :is(button,a,input,select,textarea,[role="switch"]):focus-visible { outline: 3px solid rgb(103 232 249); outline-offset: 2px; }
+.dark [role="switch"][data-state="unchecked"] { background-color: rgb(71 85 105); }
+
+.alto-contraste { filter: contrast(1.35); }
+.alto-contraste :focus-visible { outline: 3px solid currentColor !important; outline-offset: 3px; }
+
+/* Alto contraste real, sem filtro que altere imagens ou o VLibras. */
+html.alto-contraste {
+  color-scheme:dark; --background:#000; --foreground:#fff; --card:#000;
+  --card-foreground:#fff; --popover:#000; --popover-foreground:#fff;
+  --primary:#ffeb00; --primary-foreground:#000; --secondary:#181818;
+  --secondary-foreground:#fff; --muted:#181818; --muted-foreground:#fff;
+  --accent:#242424; --accent-foreground:#fff; --border:#fff; --input:#fff;
+  --ring:#ffeb00; --brand:#82d9ff; --brand-soft:#000; --ok:#68ff90;
+  --warn:#ffbe60; --crit:#ff8585; --destructive:#ff8585; --destructive-foreground:#000;
+  --sidebar:#000; --sidebar-foreground:#fff;
+  filter:none;
+}
+.alto-contraste :is(.glass-panel,.glass-bar) { background:#000!important;box-shadow:0 0 0 1px #fff;backdrop-filter:none; }
+.alto-contraste :is(input,textarea,select,[role="combobox"],[role="dialog"]) { background:#000!important;color:#fff!important;border-color:#fff!important; }
+.alto-contraste [class*="bg-white"] { background:#000!important; }
+.alto-contraste :is(a,button,[role="switch"]):focus-visible {outline:3px solid #ffeb00!important;outline-offset:3px;}
+.alto-contraste :is(tr,button,a):hover { box-shadow:inset 0 0 0 2px #ffeb00!important; }
+.alto-contraste :is(tr,[role="row"]):hover { background:#242424!important;color:white!important; }
+.alto-contraste :is([class*="text-yellow-"],[class*="text-orange-"]) {color:#ffda73!important;}
+.alto-contraste [class*="text-green-"] {color:#68ff90!important;}
+.alto-contraste [class*="text-crit"] {color:#ff8585!important;}
+.alto-contraste [class*="bg-brand"][class*="text-white"] {color:#000!important;}
+.dark { --crit:#ff8585; --warn:#ffbe60; --ok:#68d89a; }
+.dark :is(.glass-panel,.glass-bar) :is(tr,[role="row"]):hover :is(td,span,a,button)[class*="text-orange-"]{color:#fdba74;}
+.dark :is(.glass-panel,.glass-bar) :is(tr,[role="row"]):hover :is(td,span,a,button)[class*="text-yellow-"]{color:#fde047;}
+.dark :is(.glass-panel,.glass-bar) :is(tr,[role="row"]):hover :is(td,span,a,button)[class*="text-green-"]{color:#86efac;}
+.dark :is(.glass-panel,.glass-bar) :is(tr,[role="row"]):hover :is(td,span,a,button)[class*="text-crit"]{color:var(--crit);}
+
+/* Revisão final: foco de teclado consistente inclusive em controles Radix. */
+html { --sp-focus: #1d4ed8; }
+html.dark { --sp-focus: #67e8f9; }
+html.alto-contraste { --sp-focus: #ffeb00; }
+:is(a[href],button,input,select,textarea,summary,[tabindex],[role="button"],[role="combobox"],[role="switch"],[role="checkbox"],[role="option"],[role="menuitem"]):focus-visible {
+  outline: 3px solid var(--sp-focus) !important;
+  outline-offset: 2px !important;
+  scroll-margin-block: 5rem 2rem;
+}
+tr[tabindex]:focus-visible { outline-offset: -3px !important; }
+[role="dialog"] :focus-visible { scroll-margin-block: 1rem; }
+
+/* Colunas com textos longos não devem aumentar a largura intrínseca da janela. */
+[role="dialog"],[role="alertdialog"] { min-width: 0; overflow-wrap: anywhere; }
+[role="dialog"] > *,[role="alertdialog"] > *,
+[role="dialog"] :is(form,dl,dd,dt,fieldset,.grid > *, .flex > *) { min-width: 0; }
+[role="dialog"] :is(input,textarea,select,[role="combobox"]) { max-width: 100%; }
+[role="dialog"] :is(dd,p) { overflow-wrap: anywhere; }
+[role="dialog"] button:not([role="combobox"]) { white-space: normal; }
+
+/* O preenchimento automático nativo não deve destoar da paleta.
+   O navegador pode decidir preencher credenciais por conta própria. */
+input:autofill {
+  box-shadow: 0 0 0 1000px var(--card) inset !important;
+  color: var(--foreground) !important;
+  caret-color: var(--foreground);
+}
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--card) inset !important;
+  -webkit-text-fill-color: var(--foreground) !important;
+  caret-color: var(--foreground);
+}
+@media print {
+  aside { position: static !important; height: auto !important; }
+}
